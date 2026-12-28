@@ -55,19 +55,19 @@
 {% set p = request.path %}
 <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
   <a href="/" class="{{ 'active' if p == '/' }}" {{ 'aria-current=page' if p == '/' }}>
-    <i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span>
+    <img src="{{ url_for('static', filename='images/icons/home.png') }}" alt="" width="26" height="26"><span>Home</span>
   </a>
   <a href="/services" class="{{ 'active' if p.startswith('/services') }}" {{ 'aria-current=page' if p.startswith('/services') }}>
-    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Services</span>
+    <img src="{{ url_for('static', filename='images/icons/services.png') }}" alt="" width="26" height="26"><span>Services</span>
   </a>
   <a href="/industries" class="{{ 'active' if p.startswith('/industries') }}" {{ 'aria-current=page' if p.startswith('/industries') }}>
-    <i class="fa-solid fa-building" aria-hidden="true"></i><span>Industries</span>
+    <img src="{{ url_for('static', filename='images/icons/industries.png') }}" alt="" width="26" height="26"><span>Industries</span>
   </a>
   <a href="/about" class="{{ 'active' if p.startswith('/about') }}" {{ 'aria-current=page' if p.startswith('/about') }}>
-    <i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>About</span>
+    <img src="{{ url_for('static', filename='images/icons/about.png') }}" alt="" width="26" height="26"><span>About</span>
   </a>
   <a href="/contact" class="{{ 'active' if p.startswith('/contact') }}" {{ 'aria-current=page' if p.startswith('/contact') }}>
-    <i class="fa-solid fa-envelope" aria-hidden="true"></i><span>Contact</span>
+    <img src="{{ url_for('static', filename='images/icons/contact.png') }}" alt="" width="26" height="26"><span>Contact</span>
   </a>
 </nav>
 

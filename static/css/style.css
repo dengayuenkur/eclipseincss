@@ -459,7 +459,21 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
-.mobile-bottom-nav a i { font-size: 1.15rem; }
+.mobile-bottom-nav a img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    filter: grayscale(35%) drop-shadow(0 1px 1px rgba(0,0,0,0.12));
+    opacity: 0.85;
+    transition: transform 0.2s, filter 0.2s, opacity 0.2s;
+}
+
+.mobile-bottom-nav a.active img,
+.mobile-bottom-nav a:hover img {
+    filter: drop-shadow(0 3px 4px rgba(37,99,235,0.25));
+    opacity: 1;
+    transform: translateY(-2px) scale(1.12);
+}
 
 .mobile-bottom-nav a:hover,
 .mobile-bottom-nav a:focus-visible { color: var(--accent); }
