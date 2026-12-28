@@ -1,13 +1,15 @@
+{%- set p = request.path -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Eclipse Inc. | Cybersecurity & Technology Solutions</title>
-    <meta name="description" content="Eclipse Inc. — South Sudan's premier cybersecurity and technology company. Network security, software development, DFIR, and more.">
+    <title>{% block title %}Eclipse Inc. | Cybersecurity &amp; Technology Solutions{% endblock %}</title>
+    <meta name="description" content="{% block description %}Eclipse Inc. is South Sudan's cybersecurity and technology company: network security, application security, digital forensics and incident response, software development and more.{% endblock %}">
+    <meta name="theme-color" content="#060a1c">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/eclipse-logo.png') }}">
@@ -15,44 +17,127 @@
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Utility bar -->
+<div class="topbar">
+  <div class="container d-flex align-items-center justify-content-between gap-3">
+    <div class="topbar-info d-none d-md-flex">
+      <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ location }}</span>
+      <a href="mailto:{{ contact_email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>{{ contact_email }}</a>
+    </div>
+    <a class="topbar-alert" href="/contact?topic=incident">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="d-none d-sm-inline">Experiencing a security incident?</span>
+      <strong>Get incident response</strong>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</div>
+
+<!-- Main navigation -->
+<nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
   <div class="container">
     <a class="navbar-brand" href="/">
-      <img src="{{ url_for('static', filename='images/eclipse-logo.png') }}" height="42" alt="Eclipse Inc.">
+      <img src="{{ url_for('static', filename='images/eclipse-logo-wordmark.png') }}" height="40" alt="Eclipse Inc.">
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
-      <div class="navbar-nav">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/about">About</a>
-        <a class="nav-link" href="/services">Services</a>
-        <a class="nav-link" href="/industries">Industries</a>
-        <a class="nav-link" href="/why-us">Why Us</a>
-        <a class="nav-link" href="/contact">Contact</a>
-      </div>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link {{ 'active' if p == '/' }}" href="/">Home</a></li>
+        <li class="nav-item dropdown mega">
+          <a class="nav-link dropdown-toggle {{ 'active' if p.startswith('/services') }}" href="/services" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">Services</a>
+          <div class="dropdown-menu mega-menu">
+            <div class="mega-grid">
+              {% for g in service_groups %}
+              <div class="mega-col">
+                <a class="mega-head" href="/services#{{ g.id }}"><i class="fa-solid {{ g.icon }}" aria-hidden="true"></i>{{ g.name }}</a>
+                <ul>
+                  {% for s in g.services %}
+                  <li><a href="/services#{{ s.id }}">{{ s.name }}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+              {% endfor %}
+              <div class="mega-cta">
+                <span class="eyebrow eyebrow-light">Under attack?</span>
+                <p>Our digital forensics &amp; incident response team helps you contain, investigate and recover.</p>
+                <a href="/contact?topic=incident" class="btn btn-alert btn-sm">Get incident response</a>
+                <a href="/services" class="mega-all">View all {{ service_count }} services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if p.startswith('/industries') }}" href="/industries">Industries</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if p.startswith('/why-us') }}" href="/why-us">Why Eclipse</a></li>
+        <li class="nav-item"><a class="nav-link {{ 'active' if p.startswith('/about') }}" href="/about">About</a></li>
+        <li class="nav-item ms-lg-3"><a class="btn btn-primary btn-nav" href="/contact">Talk to an expert</a></li>
+      </ul>
     </div>
   </div>
 </nav>
 
+<main id="main">
 {% block content %}{% endblock %}
+</main>
 
 <footer class="footer">
   <div class="container">
-    <ul class="footer-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
-      <li><a href="/services">Services</a></li>
-      <li><a href="/industries">Industries</a></li>
-      <li><a href="/why-us">Why Us</a></li>
-      <li><a href="/contact">Contact</a></li>
-    </ul>
-    <p class="footer-copy">© 2027 Eclipse Inc. South Sudan</p>
+    <div class="footer-cta">
+      <div>
+        <h2>Security that keeps pace with your ambition.</h2>
+        <p>Tell us what you need to protect. We respond within 24 hours.</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="/contact" class="btn btn-primary">Talk to an expert</a>
+        <a href="/contact?topic=incident" class="btn btn-ghost-light"><i class="fa-solid fa-triangle-exclamation me-2" aria-hidden="true"></i>Report an incident</a>
+      </div>
+    </div>
+
+    <div class="row g-4 footer-cols">
+      <div class="col-lg-4">
+        <a href="/" class="footer-logo" aria-label="Eclipse Inc. home">eclipse<span>inc.</span></a>
+        <p class="footer-about">Cybersecurity, software development and technology solutions, built on international standards and delivered with local expertise.</p>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ location }}</li>
+          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></li>
+          <li><i class="fa-solid fa-clock" aria-hidden="true"></i>Response within 24 hours</li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <h3 class="footer-title">Services</h3>
+        <ul class="footer-links">
+          {% for g in service_groups %}
+          <li><a href="/services#{{ g.id }}">{{ g.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col-6 col-sm-3 col-lg-2">
+        <h3 class="footer-title">Company</h3>
+        <ul class="footer-links">
+          <li><a href="/about">About us</a></li>
+          <li><a href="/why-us">Why Eclipse</a></li>
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-sm-3 col-lg-3">
+        <h3 class="footer-title">Frameworks</h3>
+        <ul class="footer-tags">
+          {% for f in frameworks %}<li>{{ f }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2027 Eclipse Inc. South Sudan</p>
+      <p>Ethical. Secure. Accountable.</p>
+    </div>
   </div>
 </footer>
 
-{% set p = request.path %}
 <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile navigation">
   <a href="/" class="{{ 'active' if p == '/' }}" {{ 'aria-current=page' if p == '/' }}>
     <i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span>

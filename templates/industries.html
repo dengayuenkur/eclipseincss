@@ -1,129 +1,101 @@
 {% extends "base.html" %}
+{% block title %}Industries | Eclipse Inc.{% endblock %}
+{% block description %}Cybersecurity and technology expertise for finance, telecom, government, healthcare, energy, logistics and more.{% endblock %}
 {% block content %}
 
-<!-- Hero -->
-<div class="hero text-center">
-    <div class="container position-relative" style="z-index:1">
-        <span class="badge-accent" style="background:rgba(96,165,250,0.15);border-color:rgba(96,165,250,0.3);color:#93c5fd;">Industry Focus</span>
-        <h1 class="sub-title">Industries We Serve</h1>
-        <p style="color:#cbd5e1;">Specialized security and technology expertise across key sectors.</p>
+<section class="hero page-hero">
+  <div class="container">
+    <div class="row g-5 align-items-end">
+      <div class="col-lg-7">
+        <ol class="breadcrumbs"><li><a href="/">Home</a></li><li>Industries</li></ol>
+        <span class="eyebrow eyebrow-light">Industry focus</span>
+        <h1>Security shaped by <span class="grad">your sector's realities.</span></h1>
+        <p class="lead-text">Threats, regulations and critical systems differ from one industry to the next. We bring specialized expertise to each, so protection fits the way you actually operate.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-stats">
+          <div><strong>{{ industries|length }}</strong><span>Sectors served</span></div>
+          <div><strong>{{ service_count }}</strong><span>Specialist services</span></div>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 
-<!-- Industry Cards -->
-<div class="section">
-<div class="container">
-    <div class="row g-3">
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">🏦</span>
-                <div>
-                    <strong>Finance &amp; Banking</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Secure transactions, compliance &amp; fraud prevention</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">💻</span>
-                <div>
-                    <strong>Information Technology</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Infrastructure security, DevSecOps &amp; tech solutions</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">🛒</span>
-                <div>
-                    <strong>E-Commerce</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Transaction security, fraud prevention &amp; customer trust</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">🏥</span>
-                <div>
-                    <strong>Healthcare</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Patient data protection &amp; system integrity</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">📡</span>
-                <div>
-                    <strong>Telecom</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Network security &amp; communication protection</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">🏛️</span>
-                <div>
-                    <strong>Government, Private &amp; Public Sector</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">National infrastructure &amp; data sovereignty</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">🏭</span>
-                <div>
-                    <strong>Manufacturing &amp; Industrial</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">OT/ICS security &amp; operational continuity</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">⚡</span>
-                <div>
-                    <strong>Energy &amp; Utilities</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Critical infrastructure security &amp; resilience</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">🖥️</span>
-                <div>
-                    <strong>Technology &amp; Software Development</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Secure SDLC, product security &amp; DevSecOps</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">🎓</span>
-                <div>
-                    <strong>Education</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Secure learning environments &amp; data privacy</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">📋</span>
-                <div>
-                    <strong>Professional Services</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Client data security &amp; regulatory compliance</div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-lg-4">
-            <div class="industry-card">
-                <span class="industry-icon">🚚</span>
-                <div>
-                    <strong>Transportation &amp; Logistics</strong>
-                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 2px;">Fleet tracking, asset security &amp; supply chain protection</div>
-                </div>
-            </div>
-        </div>
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Sectors</span>
+      <h2 class="h-section">The risks you face, and how we help.</h2>
+      <p class="lead-text">For each sector, we focus on the threats that matter most and the services that address them.</p>
     </div>
-</div>
-</div>
+
+    <div class="row g-4">
+      {% for i in industries %}
+      <div class="col-md-6 col-xl-4" id="{{ i.id }}">
+        <article class="card-x industry-card">
+          <header>
+            <div class="icon-tile"><i class="fa-solid {{ i.icon }}" aria-hidden="true"></i></div>
+            <h3>{{ i.name }}</h3>
+          </header>
+          <p>{{ i.tagline }}</p>
+          <div class="label">Key risks</div>
+          <ul class="mini-list">
+            {% for r in i.risks %}
+            <li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true" style="color:#f59e0b"></i>{{ r }}</li>
+            {% endfor %}
+          </ul>
+          <div class="mt-auto">
+          <div class="label">How we help</div>
+          <div class="chips">
+            {% for sid in i.services %}
+            {% set s = services_by_id[sid] %}
+            <a class="chip" href="/services#{{ s.id }}">{{ s.name }}</a>
+            {% endfor %}
+          </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="eyebrow">Cross-sector strengths</span>
+        <h2 class="h-section">What every sector gets from Eclipse.</h2>
+        <p class="lead-text">Whatever your industry, every engagement includes the same foundations.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-4">
+          <div class="col-sm-6"><div class="feature"><div class="icon-tile"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div><div><h3>Compliance support</h3><p>Guidance aligned with industry regulations and data privacy requirements.</p></div></div></div>
+          <div class="col-sm-6"><div class="feature"><div class="icon-tile"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></div><div><h3>Risk-based priorities</h3><p>We focus effort where an attack would hurt your operations most.</p></div></div></div>
+          <div class="col-sm-6"><div class="feature"><div class="icon-tile"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div><div><h3>People and process</h3><p>Training and awareness that make security part of daily work.</p></div></div></div>
+          <div class="col-sm-6"><div class="feature"><div class="icon-tile"><i class="fa-solid fa-headset" aria-hidden="true"></i></div><div><h3>Responsive support</h3><p>Clear communication and fast help when you need it.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="cta-panel">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+          <span class="eyebrow eyebrow-light">Don't see your sector?</span>
+          <h2 class="h-section">We tailor every engagement.</h2>
+          <p class="lead-text mb-0">Tell us how your organization works and we'll design protection around it.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="/contact" class="btn btn-primary btn-lg px-4">Talk to an expert</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 {% endblock %}

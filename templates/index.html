@@ -1,274 +1,258 @@
 {% extends "base.html" %}
 {% block content %}
 
-<!-- Hero: split layout -->
-<div class="hero">
-  <div class="container position-relative" style="z-index:1">
+<!-- ═════════ HERO ═════════ -->
+<section class="hero">
+  <div class="container">
     <div class="row align-items-center g-5">
-
-      <!-- Text -->
-      <div class="col-lg-6 text-lg-start text-center">
-        <span class="badge-accent" style="background:rgba(96,165,250,0.15);border-color:rgba(96,165,250,0.3);color:#93c5fd;">
-          Cybersecurity &amp; Technology
-        </span>
-        <h1>Eclipse Inc.</h1>
-        <p style="font-size:1.15rem;color:#cbd5e1;margin-bottom:0.5rem;">
-          End-to-end cybersecurity, software development and technology solutions.
+      <div class="col-lg-6">
+        <span class="eyebrow eyebrow-light">Cybersecurity · Software · Technology</span>
+        <h1 class="display">Defend what matters.<br><span class="grad">Build what's next.</span></h1>
+        <p class="lead-text">
+          Eclipse Inc. helps organizations across South Sudan anticipate threats, respond decisively
+          and build secure technology, combining international standards with local expertise.
         </p>
-        <p class="hero-sub" style="margin-bottom:2.2rem;">
-          Empowering South Sudan through ethical and secure technology.
-        </p>
-        <div class="d-flex gap-3 flex-wrap flex-sm-row flex-column justify-content-lg-start justify-content-center align-items-center align-items-lg-start">
-          <a href="/services" class="btn btn-primary">
-            <i class="fas fa-shield-halved me-2"></i>Explore Services
-          </a>
-          <a href="/contact" class="btn btn-outline-light">Get in Touch</a>
+        <div class="d-flex gap-3 flex-wrap mt-4">
+          <a href="/contact" class="btn btn-primary">Talk to an expert <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
+          <a href="/services" class="btn btn-ghost-light">Explore services</a>
         </div>
+        <ul class="hero-proof">
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>24/7 incident response</li>
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>{{ service_count }} service lines</li>
+          <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Based in {{ location }}</li>
+        </ul>
       </div>
 
-      <!-- Shield Illustration -->
-      <div class="col-lg-6 text-center">
-        <svg class="hero-illustration" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="shG" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#60a5fa"/>
-              <stop offset="100%" stop-color="#a78bfa"/>
-            </linearGradient>
-            <linearGradient id="lockG" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#3b82f6"/>
-              <stop offset="100%" stop-color="#8b5cf6"/>
-            </linearGradient>
-            <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
-            </radialGradient>
-            <filter id="glow">
-              <feGaussianBlur stdDeviation="4" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-
-          <!-- Glow halo -->
-          <circle cx="240" cy="240" r="210" fill="url(#glowG)"/>
-
-          <!-- Dashed orbit rings -->
-          <circle cx="240" cy="240" r="210" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="6 10"/>
-          <circle cx="240" cy="240" r="160" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="4 8"/>
-
-          <!-- Main shield -->
-          <path d="M240 52 L368 102 L368 222 Q368 342 240 418 Q112 342 112 222 L112 102 Z"
-                fill="rgba(37,99,235,0.12)" stroke="url(#shG)" stroke-width="2.5"/>
-
-          <!-- Inner shield -->
-          <path d="M240 88 L340 128 L340 216 Q340 308 240 368 Q140 308 140 216 L140 128 Z"
-                fill="rgba(124,58,237,0.07)" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
-
-          <!-- Lock body + shackle -->
-          <g filter="url(#glow)">
-            <rect x="208" y="248" width="64" height="52" rx="10" fill="url(#lockG)" opacity="0.92"/>
-            <path d="M222 248 V220 Q222 198 240 198 Q258 198 258 220 V248"
-                  fill="none" stroke="url(#lockG)" stroke-width="7" stroke-linecap="round" opacity="0.92"/>
-            <circle cx="240" cy="270" r="7" fill="white" opacity="0.95"/>
-            <rect x="236" y="275" width="8" height="13" rx="3" fill="white" opacity="0.95"/>
-          </g>
-
-          <!-- Network node lines -->
-          <line x1="112" y1="140" x2="48"  y2="98"  stroke="rgba(96,165,250,0.35)" stroke-width="1.5"/>
-          <line x1="368" y1="140" x2="432" y2="98"  stroke="rgba(167,139,250,0.35)" stroke-width="1.5"/>
-          <line x1="154" y1="378" x2="68"  y2="418" stroke="rgba(96,165,250,0.3)"  stroke-width="1.5"/>
-          <line x1="326" y1="378" x2="412" y2="418" stroke="rgba(167,139,250,0.3)" stroke-width="1.5"/>
-          <line x1="48"  y1="98"  x2="68"  y2="418" stroke="rgba(96,165,250,0.07)" stroke-width="1"/>
-          <line x1="432" y1="98"  x2="412" y2="418" stroke="rgba(167,139,250,0.07)" stroke-width="1"/>
-
-          <!-- Network nodes -->
-          <circle cx="48"  cy="98"  r="6" fill="#60a5fa" opacity="0.75" filter="url(#glow)"/>
-          <circle cx="432" cy="98"  r="6" fill="#a78bfa" opacity="0.75" filter="url(#glow)"/>
-          <circle cx="68"  cy="418" r="6" fill="#60a5fa" opacity="0.65"/>
-          <circle cx="412" cy="418" r="6" fill="#a78bfa" opacity="0.65"/>
-
-          <!-- Cross-wire data nodes -->
-          <circle cx="48"  cy="240" r="4" fill="rgba(96,165,250,0.5)"/>
-          <circle cx="432" cy="240" r="4" fill="rgba(167,139,250,0.5)"/>
-          <line x1="48"  y1="240" x2="112" y2="222" stroke="rgba(96,165,250,0.2)" stroke-width="1"/>
-          <line x1="432" y1="240" x2="368" y2="222" stroke="rgba(167,139,250,0.2)" stroke-width="1"/>
-
-          <!-- Floating badge: Secure -->
-          <rect x="14"  y="190" width="76" height="28" rx="6" fill="rgba(37,99,235,0.22)" stroke="rgba(96,165,250,0.45)" stroke-width="1"/>
-          <circle cx="30" cy="204" r="5" fill="#60a5fa" opacity="0.9"/>
-          <rect x="40" y="199" width="42" height="4" rx="2" fill="rgba(255,255,255,0.5)"/>
-          <rect x="40" y="207" width="28" height="3" rx="1.5" fill="rgba(255,255,255,0.25)"/>
-
-          <!-- Floating badge: Active -->
-          <rect x="390" y="210" width="76" height="28" rx="6" fill="rgba(124,58,237,0.22)" stroke="rgba(167,139,250,0.45)" stroke-width="1"/>
-          <circle cx="406" cy="224" r="5" fill="#a78bfa" opacity="0.9"/>
-          <rect x="416" y="219" width="38" height="4" rx="2" fill="rgba(255,255,255,0.5)"/>
-          <rect x="416" y="227" width="24" height="3" rx="1.5" fill="rgba(255,255,255,0.25)"/>
-
-          <!-- Floating badge: Protected -->
-          <rect x="25"  y="295" width="76" height="28" rx="6" fill="rgba(16,185,129,0.18)" stroke="rgba(52,211,153,0.4)" stroke-width="1"/>
-          <circle cx="41" cy="309" r="5" fill="#34d399" opacity="0.9"/>
-          <rect x="51" y="304" width="36" height="4" rx="2" fill="rgba(255,255,255,0.5)"/>
-          <rect x="51" y="312" width="24" height="3" rx="1.5" fill="rgba(255,255,255,0.25)"/>
-
-          <!-- Tiny accent dots -->
-          <circle cx="175" cy="72"  r="3" fill="rgba(96,165,250,0.5)"/>
-          <circle cx="308" cy="68"  r="3" fill="rgba(167,139,250,0.5)"/>
-          <circle cx="92"  cy="320" r="3" fill="rgba(96,165,250,0.4)"/>
-          <circle cx="390" cy="336" r="3" fill="rgba(167,139,250,0.4)"/>
-          <circle cx="196" cy="444" r="3" fill="rgba(96,165,250,0.4)"/>
-          <circle cx="290" cy="448" r="3" fill="rgba(167,139,250,0.4)"/>
-        </svg>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- Stats -->
-<div class="section-alt">
-  <div class="container">
-    <div class="row g-4 text-center">
-      <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-number">16+</div><div class="stat-label">Services Offered</div></div></div>
-      <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-number">9+</div><div class="stat-label">Industries Served</div></div></div>
-      <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-number">100%</div><div class="stat-label">Ethical Practices</div></div></div>
-      <div class="col-6 col-md-3"><div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">Security Monitoring</div></div></div>
-    </div>
-  </div>
-</div>
-
-<!-- About snippet + service preview -->
-<div class="section">
-  <div class="container">
-    <div class="row align-items-center g-5">
+      <!-- Illustrative security operations console -->
       <div class="col-lg-6">
-        <span class="badge-accent">Who We Are</span>
-        <h2 class="section-title mt-2">Built for Security.<br>Designed for Growth.</h2>
-        <p class="section-subtitle">
-          Eclipse Inc. is South Sudan's premier cybersecurity and technology company.
-          We combine international standards with local expertise to protect, enable
-          and empower organizations across the region.
-        </p>
-        <a href="/about" class="btn btn-primary">Learn More About Us</a>
-      </div>
-      <div class="col-lg-6">
-        <div class="row g-3">
-          <div class="col-6"><div class="service-card"><span class="icon">🔐</span><h4>Network Security</h4><p>Layered defense for your infrastructure.</p></div></div>
-          <div class="col-6"><div class="service-card"><span class="icon">💻</span><h4>Software Dev</h4><p>Secure, scalable custom solutions.</p></div></div>
-          <div class="col-6"><div class="service-card"><span class="icon">🕵️</span><h4>DFIR</h4><p>Rapid incident response &amp; forensics.</p></div></div>
-          <div class="col-6"><div class="service-card"><span class="icon">🎓</span><h4>Training</h4><p>Build your team's security posture.</p></div></div>
+        <div class="console-wrap" aria-hidden="true">
+          <div class="console">
+            <div class="console-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span>SECURITY OPERATIONS</span>
+              <span class="console-status"><span class="pulse-dot ok"></span>LIVE</span>
+            </div>
+            <div class="console-body">
+              <div class="console-kpis">
+                <div class="kpi"><small>Posture</small><strong>Strong</strong><div class="meter"><span style="width:86%"></span></div></div>
+                <div class="kpi"><small>Coverage</small><strong>24/7</strong><div class="meter"><span style="width:100%"></span></div></div>
+                <div class="kpi"><small>Patching</small><strong>Current</strong><div class="meter"><span style="width:92%"></span></div></div>
+              </div>
+              <div class="console-chart">
+                <header><span>Threat activity · 24h</span><span>Blocked</span></header>
+                <svg viewBox="0 0 300 70" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#7ea6ff" stop-opacity="0.35"/>
+                      <stop offset="1" stop-color="#7ea6ff" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 52 L20 48 L40 50 L60 38 L80 42 L100 30 L120 36 L140 18 L160 28 L180 24 L200 34 L220 22 L240 30 L260 14 L280 24 L300 20 L300 70 L0 70 Z" fill="url(#area)"/>
+                  <path d="M0 52 L20 48 L40 50 L60 38 L80 42 L100 30 L120 36 L140 18 L160 28 L180 24 L200 34 L220 22 L240 30 L260 14 L280 24 L300 20" fill="none" stroke="url(#stroke)" stroke-width="2"/>
+                </svg>
+              </div>
+              <ul class="feed">
+                <li><span class="sev sev-high">HIGH</span><span>Phishing email quarantined</span><time>09:42</time></li>
+                <li><span class="sev sev-med">MED</span><span>Unusual sign-in, MFA enforced</span><time>09:37</time></li>
+                <li><span class="sev sev-ok">FIXED</span><span>Critical patch deployed</span><time>09:21</time></li>
+              </ul>
+            </div>
+          </div>
+          <div class="console-float">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div><strong>Threat contained</strong>Endpoint isolated in time</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
+</section>
+
+<!-- ═════════ FRAMEWORKS ═════════ -->
+<div class="trust-strip">
+  <div class="container">
+    <p>Our assessments and controls are aligned with internationally recognized frameworks:</p>
+    <ul class="trust-list">
+      {% for f in frameworks %}<li>{{ f }}</li>{% endfor %}
+    </ul>
+  </div>
 </div>
 
-<!-- Threat illustration strip -->
-<div class="section-alt">
+<!-- ═════════ CAPABILITIES ═════════ -->
+<section class="section">
   <div class="container">
-    <div class="row align-items-center g-5">
-
-      <!-- Network/threat SVG -->
-      <div class="col-lg-5 text-center">
-        <svg viewBox="0 0 420 360" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px;">
-          <defs>
-            <linearGradient id="nG" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#2563eb"/>
-              <stop offset="100%" stop-color="#7c3aed"/>
-            </linearGradient>
-          </defs>
-          <!-- Central server box -->
-          <rect x="160" y="140" width="100" height="80" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-          <rect x="172" y="153" width="76" height="8"  rx="3" fill="#2563eb" opacity="0.7"/>
-          <rect x="172" y="165" width="60" height="6"  rx="3" fill="#94a3b8" opacity="0.5"/>
-          <rect x="172" y="175" width="50" height="6"  rx="3" fill="#94a3b8" opacity="0.35"/>
-          <circle cx="225" cy="200" r="5" fill="#22c55e"/>
-          <circle cx="210" cy="200" r="5" fill="#f59e0b"/>
-          <!-- Server badge -->
-          <rect x="175" y="188" width="30" height="12" rx="3" fill="#2563eb" opacity="0.15"/>
-
-          <!-- Surrounding nodes -->
-          <!-- Top -->
-          <circle cx="210" cy="50"  r="28" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-          <text x="210" y="55" text-anchor="middle" font-size="18" font-family="sans-serif">🖥️</text>
-          <line x1="210" y1="78"  x2="210" y2="140" stroke="url(#nG)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.5"/>
-
-          <!-- Left -->
-          <circle cx="60"  cy="180" r="28" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-          <text x="60"  y="185" text-anchor="middle" font-size="18" font-family="sans-serif">📱</text>
-          <line x1="88"  y1="180" x2="160" y2="180" stroke="url(#nG)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.5"/>
-
-          <!-- Right -->
-          <circle cx="360" cy="180" r="28" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-          <text x="360" y="185" text-anchor="middle" font-size="18" font-family="sans-serif">☁️</text>
-          <line x1="260" y1="180" x2="332" y2="180" stroke="url(#nG)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.5"/>
-
-          <!-- Bottom-left -->
-          <circle cx="90"  cy="300" r="28" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-          <text x="90"  y="305" text-anchor="middle" font-size="18" font-family="sans-serif">🏦</text>
-          <line x1="114" y1="278" x2="172" y2="220" stroke="url(#nG)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.5"/>
-
-          <!-- Bottom-right -->
-          <circle cx="330" cy="300" r="28" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
-          <text x="330" y="305" text-anchor="middle" font-size="18" font-family="sans-serif">🏥</text>
-          <line x1="306" y1="278" x2="248" y2="220" stroke="url(#nG)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.5"/>
-
-          <!-- Shield overlay badge -->
-          <circle cx="210" cy="180" r="22" fill="white" stroke="#2563eb" stroke-width="2"/>
-          <text x="210" y="186" text-anchor="middle" font-size="20" font-family="sans-serif">🛡️</text>
-        </svg>
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow">What we do</span>
+        <h2 class="h-section">One partner across the<br class="d-none d-md-inline"> security lifecycle.</h2>
+        <p class="lead-text mb-0">From hardening your network to shipping secure software, our {{ service_count }} service lines are organized into five practices that work together.</p>
       </div>
+      <a href="/services" class="btn btn-outline-dark-soft">All services <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
+    </div>
 
-      <!-- Text -->
+    <div class="row g-4">
+      {% for g in service_groups %}
+      <div class="col-md-6 {{ 'col-lg-4' if loop.index <= 3 else 'col-lg-6' }}">
+        <a href="/services#{{ g.id }}" class="card-x cap-card">
+          <div class="icon-tile {{ 'grad' if loop.first }}"><i class="fa-solid {{ g.icon }}" aria-hidden="true"></i></div>
+          <span class="card-meta">Practice 0{{ loop.index }} · {{ g.services|length }} services</span>
+          <h3 class="mt-2">{{ g.name }}</h3>
+          <p>{{ g.summary }}</p>
+          <ul class="mini-list">
+            {% for s in g.services %}
+            <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>{{ s.name }}</li>
+            {% endfor %}
+          </ul>
+          <div class="card-foot"><span class="link-arrow">Explore practice <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ LIFECYCLE ═════════ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow eyebrow-light">Our approach</span>
+      <h2 class="h-section">Protection at every stage of an attack.</h2>
+      <p class="lead-text">We structure every engagement around the five functions of the NIST Cybersecurity Framework, so nothing falls between the cracks.</p>
+    </div>
+    <div class="lifecycle">
+      <div class="stage">
+        <div class="d-flex justify-content-between align-items-start"><span class="num">01</span><div class="icon-tile dark"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div></div>
+        <h3>Identify</h3>
+        <p>Understand your assets, exposure and risk before attackers do.</p>
+        <div class="tags"><span>Risk assessment</span><span>VAPT</span><span>Consultancy</span></div>
+      </div>
+      <div class="stage">
+        <div class="d-flex justify-content-between align-items-start"><span class="num">02</span><div class="icon-tile dark"><i class="fa-solid fa-lock" aria-hidden="true"></i></div></div>
+        <h3>Protect</h3>
+        <p>Layered controls across network, applications, data and people.</p>
+        <div class="tags"><span>Firewalls</span><span>Encryption</span><span>Training</span></div>
+      </div>
+      <div class="stage">
+        <div class="d-flex justify-content-between align-items-start"><span class="num">03</span><div class="icon-tile dark"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i></div></div>
+        <h3>Detect</h3>
+        <p>Continuous monitoring to surface suspicious activity early.</p>
+        <div class="tags"><span>IDS/IPS</span><span>Monitoring</span><span>Audits</span></div>
+      </div>
+      <div class="stage">
+        <div class="d-flex justify-content-between align-items-start"><span class="num">04</span><div class="icon-tile dark"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div></div>
+        <h3>Respond</h3>
+        <p>Contain and investigate incidents swiftly with forensic rigor.</p>
+        <div class="tags"><span>DFIR</span><span>Containment</span><span>Forensics</span></div>
+      </div>
+      <div class="stage">
+        <div class="d-flex justify-content-between align-items-start"><span class="num">05</span><div class="icon-tile dark"><i class="fa-solid fa-rotate" aria-hidden="true"></i></div></div>
+        <h3>Recover</h3>
+        <p>Restore operations, harden defenses and capture lessons learned.</p>
+        <div class="tags"><span>Data recovery</span><span>DR planning</span><span>Hardening</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ WHY ECLIPSE ═════════ -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5">
+        <span class="eyebrow">Why Eclipse</span>
+        <h2 class="h-section">International standards.<br>Local expertise.</h2>
+        <p class="lead-text">We understand the realities of operating in South Sudan and the region, and we hold our work to the same frameworks used by security teams worldwide.</p>
+        <a href="/why-us" class="link-arrow mt-2">Why organizations choose us <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
       <div class="col-lg-7">
-        <span class="badge-accent">Why It Matters</span>
-        <h2 class="section-title mt-2">Cyber Threats Are Evolving.<br>Is Your Defense?</h2>
-        <p class="section-subtitle" style="margin-bottom:1.5rem;">
-          Modern organizations face a growing attack surface from cloud and mobile to IoT and supply chains.
-          Eclipse Inc. provides the expertise and tools to protect every layer.
-        </p>
-        <div class="row g-3">
-          <div class="col-sm-6">
-            <div class="d-flex gap-3 align-items-start">
-              <div style="width:38px;height:38px;border-radius:8px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">🔍</div>
-              <div><strong style="color:var(--primary);font-size:0.9rem;">Threat Detection</strong><p style="color:var(--text-muted);font-size:0.82rem;margin:2px 0 0;">Real-time monitoring and incident response.</p></div>
-            </div>
+        <div class="row g-4">
+          <div class="col-sm-6"><div class="feature"><div class="icon-tile"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div><div><h3>Experienced specialists</h3><p>Certified software and cybersecurity professionals with proven track records.</p></div></div></div>
+          <div class="col-sm-6"><div class="feature"><div class="icon-tile"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div><div><h3>Ethical by design</h3><p>Integrity, confidentiality and transparency guide every engagement.</p></div></div></div>
+          <div class="col-sm-6"><div class="feature"><div class="icon-tile"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div><div><h3>End-to-end coverage</h3><p>Assessment, protection, response and engineering under one roof.</p></div></div></div>
+          <div class="col-sm-6"><div class="feature"><div class="icon-tile"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div><div><h3>Tailored to you</h3><p>No one-size-fits-all: every solution fits your context and budget.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row mt-5">
+      <div class="stat"><strong>{{ service_count }}</strong><span>Specialist service lines</span></div>
+      <div class="stat"><strong>{{ industries|length }}</strong><span>Industries served</span></div>
+      <div class="stat"><strong>{{ frameworks|length }}</strong><span>International frameworks applied</span></div>
+      <div class="stat"><strong>24/7</strong><span>Incident response availability</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ INCIDENT RESPONSE ═════════ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="ir-band">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <span class="ir-tag"><span class="pulse-dot" aria-hidden="true"></span>Incident response</span>
+          <h2 class="h-section">Breached? Every minute counts.</h2>
+          <p class="lead-text">Our Digital Forensics &amp; Incident Response team works alongside yours to stop the damage, find the root cause and restore trust, with legal-grade documentation.</p>
+          <div class="d-flex gap-3 flex-wrap mt-4">
+            <a href="/contact?topic=incident" class="btn btn-alert btn-lg px-4">Get incident response</a>
+            <a href="/services#dfir" class="btn btn-ghost-light">About DFIR</a>
           </div>
-          <div class="col-sm-6">
-            <div class="d-flex gap-3 align-items-start">
-              <div style="width:38px;height:38px;border-radius:8px;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">🔒</div>
-              <div><strong style="color:var(--primary);font-size:0.9rem;">Data Protection</strong><p style="color:var(--text-muted);font-size:0.82rem;margin:2px 0 0;">Encryption, DLP, and secure storage.</p></div>
-            </div>
-          </div>
-          <div class="col-sm-6">
-            <div class="d-flex gap-3 align-items-start">
-              <div style="width:38px;height:38px;border-radius:8px;background:rgba(37,99,235,0.08);border:1px solid rgba(37,99,235,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">📋</div>
-              <div><strong style="color:var(--primary);font-size:0.9rem;">Compliance</strong><p style="color:var(--text-muted);font-size:0.82rem;margin:2px 0 0;">OWASP, NIST, SANS, ISO 27001.</p></div>
-            </div>
-          </div>
-          <div class="col-sm-6">
-            <div class="d-flex gap-3 align-items-start">
-              <div style="width:38px;height:38px;border-radius:8px;background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;">🎓</div>
-              <div><strong style="color:var(--primary);font-size:0.9rem;">Security Training</strong><p style="color:var(--text-muted);font-size:0.82rem;margin:2px 0 0;">Build a security-first team culture.</p></div>
-            </div>
-          </div>
+        </div>
+        <div class="col-lg-6">
+          <ol class="ir-steps">
+            <li><div><strong>Contain</strong><span>Isolate affected systems and stop the spread.</span></div></li>
+            <li><div><strong>Investigate</strong><span>Collect evidence and identify the root cause.</span></div></li>
+            <li><div><strong>Eradicate &amp; recover</strong><span>Remove the threat, restore data and operations.</span></div></li>
+            <li><div><strong>Harden</strong><span>Close the gaps and brief stakeholders on lessons learned.</span></div></li>
+          </ol>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- CTA -->
-<div class="section" style="background: linear-gradient(135deg,#0b0b2e 0%,#1a0a3e 100%);color:#fff;">
-  <div class="container text-center">
-    <span class="badge-accent" style="background:rgba(96,165,250,0.15);border-color:rgba(96,165,250,0.3);color:#93c5fd;">Start Today</span>
-    <h2 class="section-title mt-2" style="color:#fff;">Ready to Secure Your Future?</h2>
-    <p style="color:rgba(255,255,255,0.6);max-width:520px;margin:0 auto 2rem;">
-      Contact Eclipse Inc. and let's build a resilient, secure technology foundation for your organization.
-    </p>
-    <a href="/contact" class="btn btn-primary">
-      <i class="fas fa-paper-plane me-2"></i>Start the Conversation
-    </a>
+<!-- ═════════ INDUSTRIES ═════════ -->
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head-split">
+      <div>
+        <span class="eyebrow">Industries</span>
+        <h2 class="h-section">Expertise in the sectors that matter most.</h2>
+        <p class="lead-text mb-0">Every industry faces different threats and regulations. We bring the context to match.</p>
+      </div>
+      <a href="/industries" class="btn btn-outline-dark-soft">All industries <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
+    </div>
+    <div class="row g-3">
+      {% for i in industries %}
+      <div class="col-sm-6 col-lg-4 col-xl-3">
+        <a class="tile" href="/industries#{{ i.id }}">
+          <i class="fa-solid {{ i.icon }} lead-icon" aria-hidden="true"></i>{{ i.name }}
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
   </div>
-</div>
+</section>
+
+<!-- ═════════ CTA ═════════ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-panel">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+          <span class="eyebrow eyebrow-light">Start today</span>
+          <h2 class="h-section">Ready to strengthen your security posture?</h2>
+          <p class="lead-text mb-0">Book a discovery conversation with our team. We'll map your risks and recommend a clear, prioritized plan.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="/contact" class="btn btn-primary btn-lg px-4">Talk to an expert <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 {% endblock %}

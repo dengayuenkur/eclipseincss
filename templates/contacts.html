@@ -1,92 +1,116 @@
 {% extends "base.html" %}
+{% block title %}Contact | Eclipse Inc.{% endblock %}
+{% block description %}Contact Eclipse Inc. in Juba, South Sudan for cybersecurity, incident response, software development and technology solutions.{% endblock %}
 {% block content %}
 
-<!-- Hero -->
-<div class="hero text-center">
-    <div class="container position-relative" style="z-index:1">
-        <span class="badge-accent" style="background:rgba(96,165,250,0.15);border-color:rgba(96,165,250,0.3);color:#93c5fd;">Get in Touch</span>
-        <h1 class="sub-title">Contact Eclipse Inc.</h1>
-        <p style="color:#cbd5e1;">Let's discuss how we can secure and transform your business.</p>
+<section class="hero page-hero">
+  <div class="container">
+    <div class="row g-5 align-items-end">
+      <div class="col-lg-8">
+        <ol class="breadcrumbs"><li><a href="/">Home</a></li><li>Contact</li></ol>
+        <span class="eyebrow eyebrow-light">Get in touch</span>
+        <h1>Let's talk about <span class="grad">your security.</span></h1>
+        <p class="lead-text">Whether you need cybersecurity services, software development or technology consulting, our team is ready to help. We typically respond within 24 hours.</p>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 
-<!-- Contact Section -->
-<div class="section">
-<div class="container">
+<section class="section section-muted">
+  <div class="container">
     <div class="row g-5">
 
-        <!-- Contact Info -->
-        <div class="col-lg-5">
-            <h3 class="section-title" style="font-size: 1.4rem; margin-bottom: 0.5rem;">Reach Out to Us</h3>
-            <p style="color: var(--text-muted); margin-bottom: 2rem; line-height: 1.7; font-size: 0.93rem;">
-                Whether you need cybersecurity services, software development, or technology consulting,
-                we're ready to help you build a more secure future.
-            </p>
-
-            <div class="contact-info-item">
-                <div class="ci-icon"><i class="fas fa-location-dot"></i></div>
-                <div>
-                    <strong style="color: var(--text-light); display: block; margin-bottom: 2px;">Location</strong>
-                    <span style="font-size: 0.9rem;">Juba, South Sudan</span>
-                </div>
-            </div>
-
-            <div class="contact-info-item">
-                <div class="ci-icon"><i class="fas fa-envelope"></i></div>
-                <div>
-                    <strong style="color: var(--text-light); display: block; margin-bottom: 2px;">Email</strong>
-                    <span style="font-size: 0.9rem;">info.eclipseinc@gmail.com</span>
-                </div>
-            </div>
-
-            <div class="contact-info-item">
-                <div class="ci-icon"><i class="fas fa-clock"></i></div>
-                <div>
-                    <strong style="color: var(--text-light); display: block; margin-bottom: 2px;">Response Time</strong>
-                    <span style="font-size: 0.9rem;">We typically respond within 24 hours</span>
-                </div>
-            </div>
+      <!-- Channels -->
+      <div class="col-lg-5">
+        <div class="urgent-card mb-4">
+          <h3><span class="pulse-dot" aria-hidden="true"></span>Experiencing an incident?</h3>
+          <p>If you suspect a breach, ransomware or data loss, choose <strong style="color:#fff">"Security incident – urgent"</strong> in the form. Incidents are prioritized by our DFIR team.</p>
+          <a href="mailto:{{ contact_email }}?subject=URGENT%3A%20Security%20incident" class="btn btn-alert"><i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>Email incident response</a>
         </div>
 
-        <!-- Form -->
-        <div class="col-lg-7">
-            {% with messages = get_flashed_messages(with_categories=true) %}
-              {% for category, message in messages %}
-                <div class="alert alert-{{ category }} mb-3">{{ message }}</div>
-              {% endfor %}
-            {% endwith %}
-
-            <div class="service-card" style="padding: 36px;">
-                <form method="POST">
-                  <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label">Full Name</label>
-                        <input type="text" name="name" class="form-control" placeholder="Your name" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label">Email Address</label>
-                        <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label">Subject</label>
-                        <input type="text" name="subject" class="form-control" placeholder="How can we help?">
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label">Message</label>
-                        <textarea name="message" rows="5" class="form-control" placeholder="Tell us about your needs..." required></textarea>
-                    </div>
-                    <div class="col-12">
-                        <button class="btn btn-primary w-100">
-                            <i class="fas fa-paper-plane me-2"></i>Send Message
-                        </button>
-                    </div>
-                  </div>
-                </form>
-            </div>
+        <h2 class="h-section" style="font-size:1.5rem">Reach us directly</h2>
+        <div class="channel">
+          <div class="icon-tile"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+          <div><strong>Email</strong><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></div>
         </div>
+        <div class="channel">
+          <div class="icon-tile"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+          <div><strong>Location</strong><span>{{ location }}</span></div>
+        </div>
+        <div class="channel">
+          <div class="icon-tile"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
+          <div><strong>Response time</strong><span>We typically respond within 24 hours</span></div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="col-lg-7">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} mb-3" role="alert">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+
+        <div class="contact-panel">
+          <h2 class="h-section" style="font-size:1.5rem">Send us a message</h2>
+          <p class="text-muted mb-4" style="font-size:0.93rem">Tell us a little about your needs and the right specialist will get back to you.</p>
+          <form method="POST">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="name">Full name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Your name" autocomplete="name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">Work email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="you@company.com" autocomplete="email" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="organization">Organization <span class="opt">(optional)</span></label>
+                <input type="text" id="organization" name="organization" class="form-control" placeholder="Company or institution" autocomplete="organization">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="inquiry">How can we help?</label>
+                <select id="inquiry" name="inquiry" class="form-select">
+                  {% for value, label in inquiry_types %}
+                  <option value="{{ value }}" {{ 'selected' if value == topic }}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="subject">Subject <span class="opt">(optional)</span></label>
+                <input type="text" id="subject" name="subject" class="form-control" placeholder="A short summary">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="message">Message</label>
+                <textarea id="message" name="message" rows="5" class="form-control" placeholder="Tell us about your needs, environment or timeline..." required></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary w-100 btn-lg" type="submit">
+                  <i class="fa-solid fa-paper-plane me-2" aria-hidden="true"></i>Send message
+                </button>
+                <p class="form-note"><i class="fa-solid fa-lock" aria-hidden="true"></i>Your information is kept confidential and used only to respond to your inquiry.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
 
     </div>
-</div>
-</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">What happens next</span>
+      <h2 class="h-section">From message to plan, quickly.</h2>
+    </div>
+    <ol class="next-steps">
+      <li><span class="card-meta">Step 01</span><strong>We review your message</strong><p>A specialist reads your inquiry and responds within 24 hours.</p></li>
+      <li><span class="card-meta">Step 02</span><strong>Discovery conversation</strong><p>We discuss your goals, environment and priorities.</p></li>
+      <li><span class="card-meta">Step 03</span><strong>Clear proposal</strong><p>You receive a scoped plan with timeline and transparent pricing.</p></li>
+    </ol>
+  </div>
+</section>
 
 {% endblock %}

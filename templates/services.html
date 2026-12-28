@@ -1,271 +1,119 @@
 {% extends "base.html" %}
+{% block title %}Services | Eclipse Inc.{% endblock %}
+{% block description %}{{ service_count }} cybersecurity and technology services across five practices: cyber defense, application security, critical infrastructure, advisory and engineering.{% endblock %}
 {% block content %}
 
-<!-- Hero -->
-<div class="hero text-center">
-    <div class="container position-relative" style="z-index:1">
-        <span class="badge-accent" style="background:rgba(96,165,250,0.15);border-color:rgba(96,165,250,0.3);color:#93c5fd;">What We Do</span>
-        <h1 class="sub-title">Our Services</h1>
-        <p style="max-width: 620px; margin: 0 auto; color:#cbd5e1;">
-            End-to-end cybersecurity and technology solutions built on international standards,
-            ethical practices, and deep domain expertise.
-        </p>
+<section class="hero page-hero">
+  <div class="container">
+    <div class="row g-5 align-items-end">
+      <div class="col-lg-7">
+        <ol class="breadcrumbs"><li><a href="/">Home</a></li><li>Services</li></ol>
+        <span class="eyebrow eyebrow-light">What we do</span>
+        <h1>Security and technology services, <span class="grad">end to end.</span></h1>
+        <p class="lead-text">Built on international standards, ethical practice and deep domain expertise. Choose a single service or combine practices into a complete security program.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-stats">
+          <div><strong>{{ service_count }}</strong><span>Service lines</span></div>
+          <div><strong>{{ service_groups|length }}</strong><span>Integrated practices</span></div>
+          <div><strong>{{ frameworks|length }}</strong><span>Frameworks applied</span></div>
+          <div><strong>24/7</strong><span>Incident response</span></div>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="Service practices">
+  <div class="container">
+    <ul>
+      {% for g in service_groups %}
+      <li><a href="#{{ g.id }}"><i class="fa-solid {{ g.icon }}" aria-hidden="true"></i>{{ g.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
+
+<div>
+  {% for g in service_groups %}
+  <section class="group-block" id="{{ g.id }}">
+    <div class="container">
+      <div class="group-head">
+        <div class="icon-tile grad"><i class="fa-solid {{ g.icon }}" aria-hidden="true"></i></div>
+        <div>
+          <span class="card-meta">Practice 0{{ loop.index }} · {{ g.services|length }} services</span>
+          <h2>{{ g.name }}</h2>
+          <p>{{ g.summary }}</p>
+        </div>
+      </div>
+
+      {% for s in g.services %}
+      <article class="service-block" id="{{ s.id }}">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-5">
+            <h3><i class="fa-solid {{ s.icon }}" aria-hidden="true"></i>{{ s.name }}</h3>
+            <p>{{ s.summary }}</p>
+            <div class="deliverables">
+              <span class="card-meta">What you receive</span>
+              <ul>
+                {% for d in s.deliverables %}
+                <li><i class="fa-solid fa-file-shield" aria-hidden="true"></i>{{ d }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <span class="sub-label">Capabilities</span>
+            <ul class="check-list">
+              {% for item in s.includes %}
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i>{{ item }}</li>
+              {% endfor %}
+            </ul>
+            <a href="/contact?topic={{ s.topic }}" class="link-arrow mt-4">
+              Discuss {{ s.name }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
 </div>
 
-<!-- Service Cards -->
-<div class="section">
-<div class="container">
-<div class="row g-4">
-
-  <!-- 1. Network Security -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">🔐</span>
-      <h4>Network Security</h4>
-      <p>Your network is the lifeline of your business. We secure it with comprehensive, layered protection against unauthorized access and evolving threats.</p>
-      <ul>
-        <li>Firewall implementation &amp; management</li>
-        <li>Intrusion Detection &amp; Prevention (IDS/IPS)</li>
-        <li>Data encryption (in transit &amp; at rest)</li>
-        <li>Endpoint protection &amp; unified management</li>
-        <li>Vulnerability Assessment &amp; Pen Testing</li>
-        <li>VAPT using OWASP, NIST, SANS &amp; OSSTMM</li>
-        <li>API security &amp; access control</li>
-        <li>Incident response &amp; forensic analysis</li>
-      </ul>
+<!-- How engagements run -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">How we engage</span>
+      <h2 class="h-section">A clear path from first call to lasting results.</h2>
+      <p class="lead-text">Every engagement follows a structured process, so you always know what happens next.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><h3>Discover</h3><p>We learn your goals, environment and constraints.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>Assess</h3><p>We test and review against recognized frameworks.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Plan</h3><p>You get a prioritized roadmap with clear scope and cost.</p></div>
+      <div class="step"><div class="step-num">04</div><h3>Deliver</h3><p>Our specialists implement, with regular progress updates.</p></div>
+      <div class="step"><div class="step-num">05</div><h3>Support</h3><p>Ongoing monitoring, maintenance and improvement.</p></div>
     </div>
   </div>
+</section>
 
-  <!-- 2. Software Development -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">💻</span>
-      <h4>Software Development</h4>
-      <p>Tailor-made software solutions aligned with your unique business processes and growth goals, covering the full software development life cycle (SDLC).</p>
-      <ul>
-        <li>Custom software development</li>
-        <li>Mobile app development (iOS &amp; Android)</li>
-        <li>Web application development</li>
-        <li>Enterprise application development</li>
-        <li>Software maintenance &amp; support</li>
-        <li>Quality Assurance (QA) &amp; testing</li>
-        <li>UI/UX design</li>
-        <li>DevOps services &amp; CI/CD automation</li>
-      </ul>
+<section class="section pt-0">
+  <div class="container">
+    <div class="cta-panel">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+          <span class="eyebrow eyebrow-light">Not sure where to start?</span>
+          <h2 class="h-section">Let's scope the right service together.</h2>
+          <p class="lead-text mb-0">Tell us about your organization and we'll recommend where to focus first.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="/contact" class="btn btn-primary btn-lg px-4">Talk to an expert</a>
+        </div>
+      </div>
     </div>
   </div>
-
-  <!-- 3. Web Application Security -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">🌐</span>
-      <h4>Web Application Security</h4>
-      <p>Protect web applications throughout their lifecycle with comprehensive security measures — from development to deployment and beyond.</p>
-      <ul>
-        <li>Vulnerability scanning &amp; penetration testing</li>
-        <li>Secure coding practices &amp; code review</li>
-        <li>Web Application Firewall (WAF) deployment</li>
-        <li>Runtime Application Self-Protection (RASP)</li>
-        <li>Incident response &amp; recovery</li>
-        <li>Compliance: industry regulations &amp; data privacy</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 4. Mobile Application Security -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">📱</span>
-      <h4>Mobile App Security</h4>
-      <p>Keep your app users' data and trust safeguarded with proactive mobile security across Android and iOS platforms.</p>
-      <ul>
-        <li>Static and dynamic code analysis</li>
-        <li>Mobile penetration testing</li>
-        <li>Data encryption &amp; secure storage</li>
-        <li>Secure coding guidance for developers</li>
-        <li>Jailbreak &amp; root detection</li>
-        <li>Runtime Application Self-Protection (RASP)</li>
-        <li>Threat intelligence &amp; compliance support</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 5. IoT Security -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">📡</span>
-      <h4>IoT Security</h4>
-      <p>Protect connected devices, networks, and data across your IoT environment from unauthorized access and misuse.</p>
-      <ul>
-        <li>Device hardening &amp; identity management</li>
-        <li>IoT network security &amp; firewalls</li>
-        <li>Data encryption for IoT devices</li>
-        <li>Continuous threat monitoring</li>
-        <li>Vulnerability management &amp; patching</li>
-        <li>Penetration testing</li>
-        <li>Incident response &amp; compliance support</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 6. Blockchain Security -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">⛓️</span>
-      <h4>Blockchain Security</h4>
-      <p>Build and maintain a robust, trustworthy blockchain environment — protecting assets, transactions, and stakeholder confidence.</p>
-      <ul>
-        <li>Smart contract audits</li>
-        <li>Blockchain penetration testing</li>
-        <li>Node security hardening</li>
-        <li>Consensus mechanism analysis</li>
-        <li>Cryptographic protocol validation</li>
-        <li>Threat monitoring &amp; incident response</li>
-        <li>Security awareness training</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 7. Telecom Security -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">📞</span>
-      <h4>Telecom Security</h4>
-      <p>End-to-end telecom security to protect networks, endpoints, applications, and customer data in today's interconnected world.</p>
-      <ul>
-        <li>Firewall &amp; intrusion detection systems</li>
-        <li>Encrypted communication protocols</li>
-        <li>Mobile &amp; endpoint security</li>
-        <li>Identity &amp; access management</li>
-        <li>API security &amp; activity monitoring</li>
-        <li>Incident response &amp; forensic analysis</li>
-        <li>Regulatory compliance support</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 8. Cybersecurity Capacity Building & Training -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">🎓</span>
-      <h4>Cybersecurity Training</h4>
-      <p>Build your organization's immune system against cyberattacks with tailored capacity building programs for corporates of all sizes.</p>
-      <ul>
-        <li>Current security posture assessment</li>
-        <li>Customized cybersecurity strategy</li>
-        <li>Employee security awareness programs</li>
-        <li>Technology selection &amp; implementation</li>
-        <li>Ongoing support &amp; improvement</li>
-        <li>Risk reduction &amp; compliance guidance</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 9. DFIR -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">🕵️</span>
-      <h4>Digital Forensics &amp; Incident Response</h4>
-      <p>When incidents occur, don't navigate the chaos alone. Our DFIR team acts swiftly to investigate, contain, and recover.</p>
-      <ul>
-        <li>Digital evidence collection &amp; analysis</li>
-        <li>Data recovery from compromised systems</li>
-        <li>Threat containment &amp; eradication</li>
-        <li>Root cause identification</li>
-        <li>System recovery &amp; defense hardening</li>
-        <li>Legal-grade forensic documentation</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 10. ATM Security -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">🏧</span>
-      <h4>ATM Security</h4>
-      <p>Comprehensive ATM protection that combines physical and cyber security to safeguard customers, cash, and reputation.</p>
-      <ul>
-        <li>Robust physical enclosures &amp; surveillance</li>
-        <li>Alarm systems &amp; cash-in-transit protection</li>
-        <li>Firewalls &amp; intrusion detection</li>
-        <li>Data encryption &amp; secure transactions</li>
-        <li>24/7 real-time monitoring</li>
-        <li>Fraud prevention &amp; compliance</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 11. Data Storage, Protection & Recovery -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">💾</span>
-      <h4>Data Storage, Protection &amp; Recovery</h4>
-      <p>A multi-layered approach to ensure your data is stored safely, protected from threats, prevented from loss, and recovered quickly.</p>
-      <ul>
-        <li>Cloud, on-premise &amp; hybrid storage</li>
-        <li>Data backup, replication &amp; disaster recovery</li>
-        <li>Encryption &amp; granular access control</li>
-        <li>Data Loss Prevention (DLP) solutions</li>
-        <li>User activity monitoring &amp; system audits</li>
-        <li>Expert data recovery services (24/7)</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 12. Asset Tracking & Surveillance -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">📍</span>
-      <h4>Asset Tracking &amp; Surveillance</h4>
-      <p>Real-time visibility and security for your physical and digital assets across construction, logistics, healthcare, retail, and more.</p>
-      <ul>
-        <li>Real-time GPS &amp; RFID asset tracking</li>
-        <li>Data analytics &amp; movement reporting</li>
-        <li>Geofencing &amp; instant alerts</li>
-        <li>High-definition CCTV video surveillance</li>
-        <li>Access control (keycard &amp; biometric)</li>
-        <li>Customized solutions by industry</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 13. Supply of Tech Products & Solutions -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">🖥️</span>
-      <h4>Supply of Tech Products &amp; Solutions</h4>
-      <p>Seamless technology delivery — from procurement to deployment — minimizing downtime and maximizing value for your business.</p>
-      <ul>
-        <li>Hardware &amp; software procurement</li>
-        <li>Deployment &amp; system integration</li>
-        <li>Cloud migrations &amp; ongoing management</li>
-        <li>Network &amp; security solution rollouts</li>
-        <li>Team training on new technologies</li>
-        <li>Ongoing support &amp; maintenance plans</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- 14. Tech Consultancy -->
-  <div class="col-md-6 col-lg-4">
-    <div class="service-card">
-      <span class="icon">🧩</span>
-      <h4>Tech Consultancy</h4>
-      <p>Navigate the ever-changing tech landscape with confidence. We bridge the gap between your vision and reality with expert strategic guidance.</p>
-      <ul>
-        <li>Technology strategy &amp; roadmap planning</li>
-        <li>Deep expertise across software, AI &amp; security</li>
-        <li>Bespoke solutions for your specific needs</li>
-        <li>Implementation &amp; deployment support</li>
-        <li>Performance monitoring &amp; optimization</li>
-        <li>Ongoing partnership for long-term value</li>
-      </ul>
-    </div>
-  </div>
-
-</div>
-</div>
-</div>
+</section>
 
 {% endblock %}
