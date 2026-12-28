@@ -115,27 +115,6 @@ img { max-width: 100%; }
 }
 .lead-text { font-size: 1.08rem; color: var(--muted); max-width: 640px; line-height: 1.7; }
 
-/* ── TOP BAR ──────────────────────────────────────────────────── */
-.topbar {
-    background: var(--ink);
-    color: var(--on-dark-muted);
-    font-size: 0.8rem;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--line-dark);
-}
-.topbar-info { gap: 22px; }
-.topbar-info span, .topbar-info a { display: inline-flex; align-items: center; gap: 7px; color: var(--on-dark-muted); text-decoration: none; }
-.topbar-info a:hover { color: #fff; }
-.topbar-info i { color: var(--accent-light); font-size: 0.75rem; }
-.topbar-alert {
-    display: inline-flex; align-items: center; gap: 8px;
-    color: var(--on-dark); text-decoration: none; margin-left: auto;
-}
-.topbar-alert strong { color: #fff; font-weight: 600; }
-.topbar-alert i { font-size: 0.7rem; transition: transform 0.2s; }
-.topbar-alert:hover { color: #fff; }
-.topbar-alert:hover i { transform: translateX(3px); }
-
 .pulse-dot {
     width: 8px; height: 8px; border-radius: 50%;
     background: var(--alert);
@@ -701,7 +680,6 @@ a.chip:hover { background: var(--accent); color: #fff; }
     .card-x { padding: 24px; }
     .footer-cta .btn { flex: 1 1 100%; }
     .site-nav .navbar-brand img { height: 34px; }
-    .topbar { font-size: 0.76rem; }
 }
 
 /* ── MOBILE BOTTOM NAV ────────────────────────────────────────── */
